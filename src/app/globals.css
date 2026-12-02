@@ -81,6 +81,15 @@ body.invert .site-footer-credit-link:hover,
 body.invert .site-footer-social:hover {
   color: #0D110F;
 }
+body.invert .site-footer-company {
+  color: rgba(13, 17, 15, 0.62);
+}
+body.invert .site-footer-company .company-line-link {
+  text-decoration-color: rgba(13, 17, 15, 0.3);
+}
+body.invert .site-footer-company .company-line-link:hover {
+  color: #0D110F;
+}
 body.invert .film-grain {
   opacity: 0.18;
   mix-blend-mode: multiply;
@@ -2643,6 +2652,36 @@ body:has(.not-found-page) > .site-footer {
 }
 .site-footer-credit-link:hover { color: #FAFFFF; }
 
+/* Company details (legal line), quiet like the credit but in sentence case
+   so the registered name, VAT number and email read as written. */
+.site-footer-company,
+.menu-footer-company {
+  grid-column: 1 / -1;
+  grid-row: 2;
+  justify-self: center;
+  max-width: 66ch;
+  margin: 0;
+  font-family: var(--font-mono), monospace;
+  font-size: 11px;
+  font-weight: 400;
+  line-height: 1.7;
+  letter-spacing: 0.02em;
+  text-align: center;
+  text-wrap: balance;
+  /* 0.55 clears 4.5:1 on #0D110F. */
+  color: rgba(250, 255, 255, 0.55);
+}
+.site-footer-company .nowrap,
+.menu-footer-company .nowrap { white-space: nowrap; }
+.company-line-link {
+  color: inherit;
+  text-decoration: underline;
+  text-decoration-color: rgba(250, 255, 255, 0.3);
+  text-underline-offset: 3px;
+  transition: color 0.3s ease;
+}
+.company-line-link:hover { color: #FAFFFF; }
+
 /* ============ HOME GRID SECTION ============ */
 .home-grid-section {
   position: relative;
@@ -2846,6 +2885,7 @@ body:has(.not-found-page) > .site-footer {
   /* Footer & menu */
   .site-footer { padding: 24px 16px; gap: 14px; grid-template-columns: 1fr; justify-items: center; }
   .site-footer-socials { grid-column: 1; }
+  .site-footer-company { grid-column: 1; grid-row: 3; }
   .site-footer-meta {
     grid-column: 1;
     grid-row: 2;
@@ -2911,6 +2951,7 @@ body:has(.not-found-page) > .site-footer {
   .menu-footer { grid-template-columns: 1fr; gap: 12px; justify-items: center; text-align: center; }
   .menu-socials { grid-column: 1; }
   .menu-footer-meta { grid-column: 1; grid-row: 2; justify-self: center; }
+  .menu-footer-company { grid-column: 1; grid-row: 3; }
   .home-footer { padding: 20px 16px; }
   .home-footer-nav { gap: 16px; }
 }

@@ -13,6 +13,7 @@ import {
   SITE_URL,
   assetUrl,
   canonicalUrl,
+  BILIBILI_URL,
 } from "./site";
 
 const ORGANIZATION_ID = `${SITE_URL}/#organization`;
@@ -33,7 +34,7 @@ function profileUrl(url: string): string | null {
 
 /** Organization + WebSite, for the homepage. */
 export function siteJsonLd(settings: Pick<SiteSettings, "youtubeUrl" | "xUrl" | "instagramUrl" | "blueskyUrl">) {
-  const sameAs = [settings.youtubeUrl, settings.xUrl, settings.instagramUrl, settings.blueskyUrl]
+  const sameAs = [settings.youtubeUrl, settings.xUrl, settings.instagramUrl, settings.blueskyUrl, BILIBILI_URL]
     .map((url) => (url ? profileUrl(url) : null))
     .filter((url): url is string => Boolean(url));
   return {

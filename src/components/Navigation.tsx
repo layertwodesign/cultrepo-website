@@ -7,7 +7,9 @@ import TransitionLink from "./TransitionLink";
 import CornerSquares from "./CornerSquares";
 import MenuMarquee from "./MenuMarquee";
 import UnicornBackground from "./UnicornBackground";
-import { BlueskyIcon, InstagramIcon, XIcon, YouTubeIcon } from "./SocialIcons";
+import { BILIBILI_URL } from "@/lib/site";
+import { BilibiliIcon, BlueskyIcon, InstagramIcon, XIcon, YouTubeIcon } from "./SocialIcons";
+import CompanyLine from "./CompanyLine";
 import type { Film } from "@/lib/films";
 
 const NAV = [
@@ -259,11 +261,14 @@ export default function Navigation({ films, blueskyUrl, xUrl, instagramUrl, yout
             <a href={xUrl} target="_blank" rel="noopener noreferrer" className="menu-social" aria-label="X"><XIcon size={22} /></a>
             <a href={instagramUrl} target="_blank" rel="noopener noreferrer" className="menu-social" aria-label="Instagram"><InstagramIcon size={22} /></a>
             <a href={youtubeUrl} target="_blank" rel="noopener noreferrer" className="menu-social" aria-label="YouTube"><YouTubeIcon size={22} /></a>
+            <a href={BILIBILI_URL} target="_blank" rel="noopener noreferrer" className="menu-social" aria-label="Bilibili"><BilibiliIcon size={22} /></a>
           </div>
 
           <div className="menu-footer-meta">
             <span className="menu-footer-credit">&copy; 2026</span>
           </div>
+
+          <CompanyLine className="menu-footer-company" />
         </div>
       </div>
     </div>

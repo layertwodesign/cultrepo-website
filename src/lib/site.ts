@@ -9,6 +9,9 @@ export const SITE_URL = "https://www.cultrepo.com";
 export const ASSET_ORIGIN = SITE_URL;
 
 export const SITE_NAME = "CultRepo";
+
+/** CultRepo纪录片 on Bilibili (no CMS field for it). */
+export const BILIBILI_URL = "https://space.bilibili.com/en/3747586238320109";
 export const SITE_TITLE =
   "CultRepo | Documenting the People Building World-Shaping Tech";
 export const SITE_DESCRIPTION =
