@@ -1585,6 +1585,13 @@ body.invert .corner-square {
   gap: 16px;
   padding: 80px 40px;
 }
+/* Phones and short windows: the pinned footer (now with the company line)
+   covered the Sponsorship button, so stack it under the CTA instead. */
+@media (max-width: 640px), (max-height: 760px) {
+  .about-final-block { display: flex; flex-direction: column; min-height: 100vh; }
+  .about-final-cta { flex: 1 0 auto; min-height: 0; }
+  .about-final-block .site-footer { position: static; }
+}
 .about-final-cta > * {
   margin: 0 auto;
 }
@@ -2659,7 +2666,7 @@ body:has(.not-found-page) > .site-footer {
   grid-column: 1 / -1;
   grid-row: 2;
   justify-self: center;
-  max-width: 112ch;
+  max-width: 124ch;
   margin: 0;
   font-family: var(--font-mono), monospace;
   font-size: 11px;
